@@ -40,8 +40,8 @@ for cmd in csvcut csvgrep csvformat; do
 done
 
 # Use scratch for temp files
-tmp_csv="$(mktemp /scratch/$USER/tmp_csv.XXXXXX)"
-tmp_matches="$(mktemp /scratch/$USER/tmp_matches.XXXXXX)"
+tmp_csv="$(mktemp)"
+tmp_matches="$(mktemp)"
 
 # Normalize Windows CRLF into a temp file
 tr -d '\r' < "$CSV" > "$tmp_csv"
