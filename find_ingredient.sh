@@ -4,13 +4,11 @@
 # Output: product_name<TAB>code for matches, then a final count line.
 
 set -euo pipefail   # safer Bash: fail on errors, unset vars, or broken pipelines
-
 # Allow up to ~2GB per field (safe max for csvkit / Python CSV)
+
 export CSVKIT_FIELD_SIZE_LIMIT=$((2**31 - 1))
 
-INGREDIENT=""
-DATA_DIR=""
-CSV=""
+INGREDIENT=""; DATA_DIR=""; CSV=""
 
 usage() {
   echo "Usage: $0 -i \"<ingredient>\" -d /path/to/folder"
